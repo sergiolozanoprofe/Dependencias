@@ -1,0 +1,3 @@
+[
+  {"id":1,"socio":{"dni":"12345678A","nombre":"Ana"},"pelicula":{"id":1,"titulo":"Matrix","anio":1999,"precio":2.5,"disponible":false},"fechaAlquiler":"2026-01-10","fechaDevolucion":null,"precio":2.5}
+]

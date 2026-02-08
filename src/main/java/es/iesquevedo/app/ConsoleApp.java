@@ -2,6 +2,8 @@ package es.iesquevedo.app;
 
 import es.iesquevedo.dao.JsonPeliculaDao;
 import es.iesquevedo.dao.JsonSocioDao;
+import es.iesquevedo.dao.PeliculaDao;
+import es.iesquevedo.dao.SocioDao;
 import es.iesquevedo.modelo.Alquiler;
 import es.iesquevedo.modelo.Pelicula;
 import es.iesquevedo.modelo.Socio;
@@ -13,15 +15,25 @@ import java.util.Optional;
 import java.util.Scanner;
 
 public class ConsoleApp {
-    private final JsonPeliculaDao peliculaDao;
-    private final JsonSocioDao socioDao;
+    private final PeliculaDao peliculaDao;
+    private final SocioDao socioDao;
     private final AlquilerService service;
 
-    // los DAOs/servicio se crean internamente
+    // Nuevo constructor para inyección
+    public ConsoleApp(PeliculaDao peliculaDao, SocioDao socioDao, AlquilerService service) {
+        this.peliculaDao = peliculaDao;
+        this.socioDao = socioDao;
+        this.service = service;
+    }
+
+    // Constructor por defecto que preserva el comportamiento antiguo (delegando a implementaciones concretas)
     public ConsoleApp() {
         String base = System.getProperty("user.dir");
-        this.peliculaDao = new JsonPeliculaDao(base + "/peliculas.json");
-        this.socioDao = new JsonSocioDao(base + "/socios.json");
+        PeliculaDao pDao = new JsonPeliculaDao(base + "/peliculas.json");
+        SocioDao sDao = new JsonSocioDao(base + "/socios.json");
+        this.peliculaDao = pDao;
+        this.socioDao = sDao;
+        // Crear servicio con los DAOs concretos (evita doble creación dentro de AlquilerService por defecto)
         this.service = new AlquilerService();
     }
 
