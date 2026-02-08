@@ -19,7 +19,7 @@ import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 
-public class JsonAlquilerDao {
+public class JsonAlquilerDao implements AlquilerDao {
     private final File file;
     private final Gson gson;
     private List<Alquiler> store = new ArrayList<>();
@@ -83,6 +83,11 @@ public class JsonAlquilerDao {
 
     public Optional<Alquiler> findById(Long id) {
         return store.stream().filter(a -> a.getId() != null && a.getId().equals(id)).findFirst();
+    }
+
+    @Override
+    public List<Alquiler> findByDniSocio(String dni) {
+        return store.stream().filter(a -> a.getSocio() != null && a.getSocio().getDni().equals(dni)).collect(Collectors.toList());
     }
 
     public List<Alquiler> findAll() {

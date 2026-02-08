@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-public class JsonSocioDao {
+public class JsonSocioDao  implements SocioDao {
     private final File file;
     private final Gson gson;
     private List<Socio> store = new ArrayList<>();
@@ -32,7 +32,8 @@ public class JsonSocioDao {
     private void load() {
         try {
             if (!file.exists()) return;
-            Type listType = new TypeToken<List<Socio>>() {}.getType();
+            Type listType = new TypeToken<List<Socio>>() {
+            }.getType();
             try (FileReader fr = new FileReader(file)) {
                 List<Socio> list = gson.fromJson(fr, listType);
                 if (list != null) store = list;
@@ -45,7 +46,9 @@ public class JsonSocioDao {
                 // ignore
             }
             store = new ArrayList<>();
-            try { persist(); } catch (Exception ex) { /* ignore */ }
+            try {
+                persist();
+            } catch (Exception ex) { /* ignore */ }
         }
     }
 
