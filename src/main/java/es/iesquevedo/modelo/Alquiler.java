@@ -10,7 +10,7 @@ public class Alquiler {
     private LocalDate fechaAlquiler;
     private LocalDate fechaDevolucion;
 
-    public Alquiler() {
+    public Alquiler(Socio socio, Class<?> ejemplar, LocalDate now) {
     }
 
     public Alquiler(Socio socio, Pelicula pelicula, LocalDate fechaAlquiler) {

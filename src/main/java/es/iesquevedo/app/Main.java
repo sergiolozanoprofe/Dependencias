@@ -1,10 +1,23 @@
 package es.iesquevedo.app;
 
+import es.iesquevedo.dao.*;
+import es.iesquevedo.servicios.AlquilerService;
+
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        ConsoleApp app = new ConsoleApp();
+        // 1. Crear las implementaciones concretas (IoC)
+        String base = System.getProperty("user.dir");
+        JsonPeliculaDao peliculaDao = new JsonPeliculaDao(base + "/peliculas.json");
+        ISocioDao socioDao = new JsonSocioDao(base + "/socios.json");
+        IAlquilerDao alquilerDao = new JsonAlquilerDao(base + "/alquileres.json");
+
+        // 2. Inyectar dependencias en el servicio
+        AlquilerService service = new AlquilerService((IPeliculaDao) peliculaDao, socioDao, alquilerDao);
+
+        // 3. Crear la aplicación con el servicio
+        ConsoleApp app = new ConsoleApp(service);
 
         try (Scanner scanner = new Scanner(System.in)) {
             boolean running = true;
