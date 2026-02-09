@@ -1,10 +1,23 @@
 package es.iesquevedo.app;
 
+import es.iesquevedo.dao.*;
+import es.iesquevedo.servicios.AlquilerService;
+
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        ConsoleApp app = new ConsoleApp();
+
+        String base = System.getProperty("user.dir");
+
+        AlquilerDao alquilerDao = new JsonAlquilerDao(base + "/alquileres.json");
+        PeliculaDao peliculaDao = new JsonPeliculaDao(base + "/peliculas.json");
+        SocioDao socioDao = new JsonSocioDao(base + "/socios.json");
+
+        AlquilerService service =
+                new AlquilerService(alquilerDao, peliculaDao, socioDao, 3);
+
+        ConsoleApp app = new ConsoleApp(peliculaDao, socioDao,service);
 
         try (Scanner scanner = new Scanner(System.in)) {
             boolean running = true;
