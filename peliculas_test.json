@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "titulo": "Inception",
+    "anio": 2010,
+    "precio": 3.0,
+    "disponible": false
+  },
+  {
+    "id": 2,
+    "titulo": "Interstellar",
+    "anio": 2014,
+    "precio": 3.5,
+    "disponible": false
+  },
+  {
+    "id": 3,
+    "titulo": "The Matrix",
+    "anio": 1999,
+    "precio": 2.5,
+    "disponible": true
+  }
+]

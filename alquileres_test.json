@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "socio": {
+      "dni": "11111111A",
+      "nombre": "Juan Test"
+    },
+    "pelicula": {
+      "id": 1,
+      "titulo": "Inception",
+      "anio": 2010,
+      "precio": 3.0,
+      "disponible": false
+    },
+    "fechaAlquiler": "2026-01-01",
+    "fechaDevolucion": null
+  },
+  {
+    "id": 2,
+    "socio": {
+      "dni": "22222222B",
+      "nombre": "Maria Test"
+    },
+    "pelicula": {
+      "id": 2,
+      "titulo": "Interstellar",
+      "anio": 2014,
+      "precio": 3.5,
+      "disponible": false
+    },
+    "fechaAlquiler": "2026-01-05",
+    "fechaDevolucion": "2026-01-10"
+  }
+]

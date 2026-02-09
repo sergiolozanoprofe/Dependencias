@@ -1,7 +1,7 @@
 package es.iesquevedo.app;
 
-import es.iesquevedo.dao.JsonPeliculaDao;
-import es.iesquevedo.dao.JsonSocioDao;
+import es.iesquevedo.interfaces.PeliculaDao;
+import es.iesquevedo.interfaces.SocioDao;
 import es.iesquevedo.modelo.Alquiler;
 import es.iesquevedo.modelo.Pelicula;
 import es.iesquevedo.modelo.Socio;
@@ -13,16 +13,15 @@ import java.util.Optional;
 import java.util.Scanner;
 
 public class ConsoleApp {
-    private final JsonPeliculaDao peliculaDao;
-    private final JsonSocioDao socioDao;
+    private final PeliculaDao peliculaDao;
+    private final SocioDao socioDao;
     private final AlquilerService service;
 
-    // los DAOs/servicio se crean internamente
-    public ConsoleApp() {
-        String base = System.getProperty("user.dir");
-        this.peliculaDao = new JsonPeliculaDao(base + "/peliculas.json");
-        this.socioDao = new JsonSocioDao(base + "/socios.json");
-        this.service = new AlquilerService();
+    // Constructor con IoC: recibe las dependencias por parámetro
+    public ConsoleApp(PeliculaDao peliculaDao, SocioDao socioDao, AlquilerService service) {
+        this.peliculaDao = peliculaDao;
+        this.socioDao = socioDao;
+        this.service = service;
     }
 
     public void crearPelicula(Scanner scanner) {
@@ -79,7 +78,10 @@ public class ConsoleApp {
         String titulo = scanner.nextLine().trim();
         try {
             Optional<Pelicula> optEj = peliculaDao.findAvailableByTitulo(titulo);
-            if (optEj.isEmpty()) { System.out.println("Película no encontrada o ningún ejemplar disponible"); return; }
+            if (optEj.isEmpty()) {
+                System.out.println("Película no encontrada o ningún ejemplar disponible");
+                return;
+            }
             Socio s = new Socio(dni, "");
             Pelicula p = optEj.get();
             Alquiler alquiler = service.alquilar(s, p);
