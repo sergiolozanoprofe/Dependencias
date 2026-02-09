@@ -19,7 +19,7 @@ import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 
-public class JsonAlquilerDao {
+public class JsonAlquilerDao  implements IAlquilerDao {
     private final File file;
     private final Gson gson;
     private List<Alquiler> store = new ArrayList<>();
@@ -38,7 +38,8 @@ public class JsonAlquilerDao {
     private void load() {
         try {
             if (!file.exists()) return;
-            Type listType = new TypeToken<List<Alquiler>>() {}.getType();
+            Type listType = new TypeToken<List<Alquiler>>() {
+            }.getType();
             try (FileReader fr = new FileReader(file)) {
                 List<Alquiler> list = gson.fromJson(fr, listType);
                 if (list != null) store = list;
@@ -69,6 +70,16 @@ public class JsonAlquilerDao {
         }
     }
 
+    @Override
+    public List<Alquiler> getAll() {
+        return List.of();
+    }
+
+    @Override
+    public Alquiler getById(int id) {
+        return null;
+    }
+
     public Alquiler save(Alquiler alquiler) {
         if (alquiler.getId() == null) {
             alquiler.setId(idGenerator.getAndIncrement());
@@ -79,6 +90,16 @@ public class JsonAlquilerDao {
         store.add(alquiler);
         persist();
         return alquiler;
+    }
+
+    @Override
+    public void update(Alquiler alquiler) {
+
+    }
+
+    @Override
+    public void delete(int id) {
+
     }
 
     public Optional<Alquiler> findById(Long id) {

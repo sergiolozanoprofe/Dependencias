@@ -14,11 +14,12 @@ import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
-public class JsonSocioDao {
+public class JsonSocioDao implements ISocioDao{
     private final File file;
     private final Gson gson;
     private List<Socio> store = new ArrayList<>();
@@ -57,6 +58,16 @@ public class JsonSocioDao {
         }
     }
 
+    @Override
+    public List<Socio> getAll() {
+        return List.of();
+    }
+
+    @Override
+    public Socio getById(int id) {
+        return null;
+    }
+
     public Socio save(Socio socio) {
         store = store.stream().filter(s -> !s.getDni().equals(socio.getDni())).collect(Collectors.toList());
         store.add(socio);
@@ -64,8 +75,18 @@ public class JsonSocioDao {
         return socio;
     }
 
-    public Optional<Socio> findByDni(String dni) {
-        return store.stream().filter(s -> s.getDni().equals(dni)).findFirst();
+    @Override
+    public void update(Socio socio) {
+
+    }
+
+    @Override
+    public void delete(int id) {
+
+    }
+
+    public Collection<Object> findByDni(String dni) {
+        return Collections.singleton(store.stream().filter(s -> s.getDni().equals(dni)).findFirst());
     }
 
     public List<Socio> findAll() {

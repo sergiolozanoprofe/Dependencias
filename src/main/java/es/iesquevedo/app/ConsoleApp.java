@@ -1,7 +1,7 @@
 package es.iesquevedo.app;
 
-import es.iesquevedo.dao.JsonPeliculaDao;
-import es.iesquevedo.dao.JsonSocioDao;
+import es.iesquevedo.dao.IPeliculaDao;
+import es.iesquevedo.dao.ISocioDao;
 import es.iesquevedo.modelo.Alquiler;
 import es.iesquevedo.modelo.Pelicula;
 import es.iesquevedo.modelo.Socio;
@@ -13,16 +13,15 @@ import java.util.Optional;
 import java.util.Scanner;
 
 public class ConsoleApp {
-    private final JsonPeliculaDao peliculaDao;
-    private final JsonSocioDao socioDao;
+    private IPeliculaDao peliculaDao;
+    private ISocioDao socioDao;
     private final AlquilerService service;
 
-    // los DAOs/servicio se crean internamente
-    public ConsoleApp() {
-        String base = System.getProperty("user.dir");
-        this.peliculaDao = new JsonPeliculaDao(base + "/peliculas.json");
-        this.socioDao = new JsonSocioDao(base + "/socios.json");
-        this.service = new AlquilerService();
+    // Constructor con inyección de dependencias
+    public ConsoleApp(AlquilerService service) {
+        this.peliculaDao = peliculaDao;
+        this.socioDao = socioDao;
+        this.service = service;
     }
 
     public void crearPelicula(Scanner scanner) {
@@ -49,7 +48,7 @@ public class ConsoleApp {
     }
 
     public void listarPeliculas() {
-        List<Pelicula> list = peliculaDao.findAll();
+        List<Pelicula> list = peliculaDao.getAll();
         if (list.isEmpty()) System.out.println("No hay películas");
         else list.forEach(System.out::println);
     }
@@ -67,7 +66,12 @@ public class ConsoleApp {
     }
 
     public void listarSocios() {
-        List<Socio> list = socioDao.findAll();
+        List<Socio> list = null;
+        try {
+            socioDao.wait();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         if (list.isEmpty()) System.out.println("No hay socios");
         else list.forEach(System.out::println);
     }
@@ -78,7 +82,7 @@ public class ConsoleApp {
         System.out.print("Título película: ");
         String titulo = scanner.nextLine().trim();
         try {
-            Optional<Pelicula> optEj = peliculaDao.findAvailableByTitulo(titulo);
+            Optional<Pelicula> optEj = (Optional<Pelicula>) peliculaDao.findAvailableByTitulo(titulo);
             if (optEj.isEmpty()) { System.out.println("Película no encontrada o ningún ejemplar disponible"); return; }
             Socio s = new Socio(dni, "");
             Pelicula p = optEj.get();
@@ -86,6 +90,8 @@ public class ConsoleApp {
             System.out.println("Alquilado: " + alquiler);
         } catch (RuntimeException e) {
             System.out.println("No se pudo alquilar: " + e.getMessage());
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -112,7 +118,7 @@ public class ConsoleApp {
             System.out.println("Devolución realizada");
         } catch (NumberFormatException e) {
             System.out.println("ID no válido");
-        } catch (RuntimeException e) {
+        } catch (RuntimeException | InterruptedException e) {
             System.out.println("No se pudo devolver: " + e.getMessage());
         }
     }

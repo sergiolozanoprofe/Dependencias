@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "titulo": "Matrix Test",
+    "anio": 1999,
+    "precio": 3.50,
+    "disponible": false
+  },
+  {
+    "id": 2,
+    "titulo": "Inception Test",
+    "anio": 2010,
+    "precio": 4.00,
+    "disponible": true
+  }
+]
