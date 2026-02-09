@@ -1,10 +1,25 @@
 package es.iesquevedo.app;
 
+import es.iesquevedo.dao.*;
+import es.iesquevedo.dao.AlquilerDao;
+import es.iesquevedo.servicios.AlquilerService;
 import java.util.Scanner;
+import es.iesquevedo.dao.PeliculaDao;
+import es.iesquevedo.dao.SocioDao;
 
 public class Main {
     public static void main(String[] args) {
-        ConsoleApp app = new ConsoleApp();
+
+        String base = System.getProperty("user.dir");
+
+        AlquilerDao alquilerDao = new JsonAlquilerDao(base + "/alquileres.json");
+        PeliculaDao peliculaDao = new JsonPeliculaDao(base + "/peliculas.json");
+        SocioDao socioDao = new JsonSocioDao(base + "/socios.json");
+
+        AlquilerService service =
+                new AlquilerService(alquilerDao, peliculaDao, socioDao);
+
+        ConsoleApp app = new ConsoleApp(peliculaDao, socioDao, service); // ← importante
 
         try (Scanner scanner = new Scanner(System.in)) {
             boolean running = true;
@@ -31,17 +46,19 @@ public class Main {
             }
         }
     }
-
     private static void printMenu() {
-        System.out.println("--- Videoclub ---");
-        System.out.println("1) Añadir/Actualizar Película");
-        System.out.println("2) Listar Películas");
-        System.out.println("3) Añadir/Actualizar Socio");
-        System.out.println("4) Listar Socios");
-        System.out.println("5) Alquilar película");
-        System.out.println("6) Listar todos los alquileres");
-        System.out.println("7) Listar alquileres por socio");
-        System.out.println("8) Devolver alquiler (por id)");
-        System.out.println("0) Salir");
+        System.out.println("""
+            
+            ==== VIDEOCLUB ====
+            1. Crear película
+            2. Listar películas
+            3. Crear socio
+            4. Listar socios
+            5. Alquilar
+            6. Listar alquileres
+            7. Listar alquileres por socio
+            8. Devolver
+            0. Salir
+            """);
     }
 }
