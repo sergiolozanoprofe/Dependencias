@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "socio": { "dni": "189234567B", "nombre": "Tomas" },
+    "pelicula": { "id": 1, "titulo": "Scarface", "anio": 1983, "precio": 5, "disponible": false },
+    "fechaAlquiler": "2026-08-08",
+    "fechaDevolucion": null
+  }
+]
