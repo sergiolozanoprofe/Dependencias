@@ -1,0 +1,14 @@
+[
+  {
+    "dni": "11111111A",
+    "nombre": "Juan Test"
+  },
+  {
+    "dni": "22222222B",
+    "nombre": "Maria Test"
+  },
+  {
+    "dni": "33333333C",
+    "nombre": "Pedro Test"
+  }
+]

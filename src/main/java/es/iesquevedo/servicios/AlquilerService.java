@@ -1,8 +1,8 @@
 package es.iesquevedo.servicios;
 
-import es.iesquevedo.dao.JsonAlquilerDao;
-import es.iesquevedo.dao.JsonPeliculaDao;
-import es.iesquevedo.dao.JsonSocioDao;
+import es.iesquevedo.interfaces.AlquilerDao;
+import es.iesquevedo.interfaces.PeliculaDao;
+import es.iesquevedo.interfaces.SocioDao;
 import es.iesquevedo.modelo.Alquiler;
 import es.iesquevedo.modelo.Pelicula;
 import es.iesquevedo.modelo.Socio;
@@ -12,26 +12,25 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class AlquilerService {
-    private final JsonAlquilerDao alquilerDao;
-    private final JsonPeliculaDao peliculaDao;
-    private final JsonSocioDao socioDao;
+    private final AlquilerDao alquilerDao;
+    private final PeliculaDao peliculaDao;
+    private final SocioDao socioDao;
     private final int limitePorSocio;
 
-    public AlquilerService() {
-        // Acoplamiento directo: se crean las implementaciones concretas aquí.
-        String base = System.getProperty("user.dir");
-        this.peliculaDao = new JsonPeliculaDao(base + "/peliculas.json");
-        this.socioDao = new JsonSocioDao(base + "/socios.json");
-        this.alquilerDao = new JsonAlquilerDao(base + "/alquileres.json");
+    // Constructor con IoC: recibe las dependencias por parámetro
+    public AlquilerService(AlquilerDao alquilerDao, PeliculaDao peliculaDao, SocioDao socioDao) {
+        this.alquilerDao = alquilerDao;
+        this.peliculaDao = peliculaDao;
+        this.socioDao = socioDao;
         this.limitePorSocio = 3;
     }
 
-    // Constructor alternativo para pruebas que permite pasar rutas de fichero
-    public AlquilerService(String basePath) {
-        this.peliculaDao = new JsonPeliculaDao(basePath + "/peliculas.json");
-        this.socioDao = new JsonSocioDao(basePath + "/socios.json");
-        this.alquilerDao = new JsonAlquilerDao(basePath + "/alquileres.json");
-        this.limitePorSocio = 3;
+    // Constructor alternativo con límite personalizado
+    public AlquilerService(AlquilerDao alquilerDao, PeliculaDao peliculaDao, SocioDao socioDao, int limitePorSocio) {
+        this.alquilerDao = alquilerDao;
+        this.peliculaDao = peliculaDao;
+        this.socioDao = socioDao;
+        this.limitePorSocio = limitePorSocio;
     }
 
     public Alquiler alquilar(Socio socio, Pelicula pelicula) {
@@ -44,7 +43,9 @@ public class AlquilerService {
         }
 
         // comprobar limite de socio
-        List<Alquiler> porSocio = alquilerDao.findBySocio(socio.getDni()).stream().filter(a -> !a.isDevuelto()).collect(Collectors.toList());
+        List<Alquiler> porSocio = alquilerDao.findBySocio(socio.getDni()).stream()
+                .filter(a -> !a.isDevuelto())
+                .collect(Collectors.toList());
         if (porSocio.size() >= limitePorSocio) {
             throw new RuntimeException("El socio ha alcanzado el límite de alquileres activos: " + limitePorSocio);
         }
@@ -57,7 +58,10 @@ public class AlquilerService {
         Pelicula ejemplar = optEjemplar.get();
 
         // comprobar que el socio no tiene ya ese ejemplar activo
-        boolean yaTieneMismoEjemplar = porSocio.stream().anyMatch(a -> a.getPelicula() != null && a.getPelicula().getId() != null && a.getPelicula().getId().equals(ejemplar.getId()));
+        boolean yaTieneMismoEjemplar = porSocio.stream()
+                .anyMatch(a -> a.getPelicula() != null &&
+                        a.getPelicula().getId() != null &&
+                        a.getPelicula().getId().equals(ejemplar.getId()));
         if (yaTieneMismoEjemplar) {
             throw new RuntimeException("El socio ya tiene alquilado ese ejemplar (id=" + ejemplar.getId() + ")");
         }
